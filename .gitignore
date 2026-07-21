@@ -1,0 +1,7 @@
+/target
+# Banco SQLite gerado em runtime
+rusty_pulse.db
+rusty_pulse.db-*
+*.db
+*.db-shm
+*.db-wal

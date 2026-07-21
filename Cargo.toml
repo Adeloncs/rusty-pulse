@@ -1,0 +1,23 @@
+[package]
+name = "rusty-pulse"
+version = "0.1.0"
+edition = "2021"
+description = "Monitor de Saúde de APIs / Uptime Engine assíncrono de alta performance"
+license = "MIT"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "1"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "chrono", "macros"] }
+chrono = { version = "0.4", features = ["serde"] }
+async-trait = "0.1"
+
+[profile.release]
+lto = true
+codegen-units = 1
